@@ -22,7 +22,7 @@ WebUI.selectOptionByValue(findTestObject('Page_MakeAppointment/select_Facility')
 WebUI.comment('User melakukan check Readmission')
 
 //WebUI.click(findTestObject('Page_MakeAppointment/input_Apply for hospital readmission_chk_ho_9218d5'))
-if (Readmission == true) {
+if (Readmission == "true") {
     WebUI.check(findTestObject('Page_MakeAppointment/input_Apply for hospital readmission_chk_ho_9218d5'))
 } else {
     WebUI.uncheck(findTestObject('Page_MakeAppointment/input_Apply for hospital readmission_chk_ho_9218d5'))
@@ -52,7 +52,7 @@ switch (Programs) {
 
 WebUI.click(findTestObject('Page_MakeAppointment/input_Visit_Date'))
 
-WebUI.click(findTestObject('Object Repository/Record/MakeAppointment_Record/td_28'))
+WebUI.setText(findTestObject('Page_MakeAppointment/input_Visit Date'), VisitDate)
 
 WebUI.setText(findTestObject('Page_MakeAppointment/textarea_Comment'), Comment)
 
@@ -61,7 +61,7 @@ WebUI.click(findTestObject('Page_MakeAppointment/button_Book Appointment'))
 
 WebUI.comment('Sistem memverifikasi Readmission')
 
-if (Readmission == true) {
+if (Readmission == "true") {
     WebUI.verifyElementText(findTestObject('Page_AppointmentConfirmation/p_Readmission'), 'Yes')
 } else {
     WebUI.verifyElementText(findTestObject('Page_AppointmentConfirmation/p_Readmission'), 'No')
@@ -70,22 +70,23 @@ if (Readmission == true) {
 WebUI.comment('Sistem memverifikasi Program')
 
 select_radio = Programs
+
 switch (select_radio) {
-	case 'Medicare':
-		WebUI.verifyElementText(findTestObject('Page_AppointmentConfirmation/p_Program'), Programs)
+    case 'Medicare':
+        WebUI.verifyElementText(findTestObject('Page_AppointmentConfirmation/p_Program'), Programs)
 
-		break
-	case 'Medicaid':
-		WebUI.verifyElementText(findTestObject('Page_AppointmentConfirmation/p_Program'), Programs)
+        break
+    case 'Medicaid':
+        WebUI.verifyElementText(findTestObject('Page_AppointmentConfirmation/p_Program'), Programs)
 
-		break
-	case 'None':
-		WebUI.verifyElementText(findTestObject('Page_AppointmentConfirmation/p_Program'), Programs)
+        break
+    case 'None':
+        WebUI.verifyElementText(findTestObject('Page_AppointmentConfirmation/p_Program'), Programs)
 
-		break
-	default:
-		WebUI.verifyElementText(findTestObject('Page_AppointmentConfirmation/p_Program'), 'None')
+        break
+    default:
+        WebUI.verifyElementText(findTestObject('Page_AppointmentConfirmation/p_Program'), 'None')
 
-		break
+        break
 }
 

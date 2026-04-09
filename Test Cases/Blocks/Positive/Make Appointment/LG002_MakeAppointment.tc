@@ -30,6 +30,12 @@
       <value></value>
       <variableId>57ffafba-75fd-485d-9995-c0711cf38bdf</variableId>
    </variableLinks>
+   <variableLinks>
+      <testDataLinkId></testDataLinkId>
+      <type>DEFAULT</type>
+      <value></value>
+      <variableId>430ef063-f569-4c47-a321-68e8cabc3d3b</variableId>
+   </variableLinks>
    <variable>
       <defaultValue>'Seoul CURA Healthcare Center'</defaultValue>
       <description></description>
@@ -57,5 +63,12 @@
       <id>57ffafba-75fd-485d-9995-c0711cf38bdf</id>
       <masked>false</masked>
       <name>Programs</name>
+   </variable>
+   <variable>
+      <defaultValue>'15/04/2026'</defaultValue>
+      <description></description>
+      <id>430ef063-f569-4c47-a321-68e8cabc3d3b</id>
+      <masked>false</masked>
+      <name>VisitDate</name>
    </variable>
 </TestCaseEntity>
